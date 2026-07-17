@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow p-4">
+
+<h2 class="mb-4">Student Full Details</h2>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Username</th>
+<td>{{ student["username"] }}</td>
+</tr>
+
+<tr>
+<th>Full Name</th>
+<td>{{ student["fullname"] }}</td>
+</tr>
+
+<tr>
+<th>Father Name</th>
+<td>{{ student["father_name"] }}</td>
+</tr>
+
+<tr>
+<th>Mother Name</th>
+<td>{{ student["mother_name"] }}</td>
+</tr>
+
+<tr>
+<th>Gender</th>
+<td>{{ student["gender"] }}</td>
+</tr>
+
+<tr>
+<th>Age</th>
+<td>{{ student["age"] }}</td>
+</tr>
+
+<tr>
+<th>Blood Group</th>
+<td>{{ student["blood_group"] }}</td>
+</tr>
+
+<tr>
+<th>Phone</th>
+<td>{{ student["phone"] }}</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>{{ student["email"] }}</td>
+</tr>
+
+<tr>
+<th>Address</th>
+<td>{{ student["address"] }}</td>
+</tr>
+
+<tr>
+<th>MGYA Branch</th>
+<td>{{ student["branch"] }}</td>
+</tr>
+
+<tr>
+<th>Qualification</th>
+<td>{{ student["qualification"] }}</td>
+</tr>
+
+<tr>
+<th>College</th>
+<td>{{ student["college"] }}</td>
+</tr>
+
+<tr>
+<th>State</th>
+<td>{{ student["state"] }}</td>
+</tr>
+
+<tr>
+<th>Semester</th>
+<td>{{ student["semester"] }}</td>
+</tr>
+
+<tr>
+<th>Technical Qualification</th>
+<td>{{ student["technical"] }}</td>
+</tr>
+
+<tr>
+<th>Other Technical</th>
+<td>{{ student["technical_other"] }}</td>
+</tr>
+
+<tr>
+<th>Area of Interest</th>
+<td>{{ student["interest"] }}</td>
+</tr>
+
+<tr>
+<th>Skills</th>
+<td>{{ student["skills"] }}</td>
+</tr>
+
+<tr>
+<th>Other Skills</th>
+<td>{{ student["other_skills"] }}</td>
+</tr>
+
+<tr>
+<th>Remarks</th>
+<td>{{ student["remarks"] }}</td>
+</tr>
+
+<tr>
+<th>Signature</th>
+<td>{{ student["signature"] }}</td>
+</tr>
+
+</table>
+
+<a href="/admin" class="btn btn-secondary">
+Back
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

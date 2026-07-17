@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Committee Dashboard{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        <i class="fa-solid fa-user-shield"></i>
+        Committee Dashboard
+    </h2>
+
+    <!-- Statistics -->
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+<div class="card bg-primary text-white shadow">
+<div class="card-body">
+<h5>Total Members</h5>
+<h2>{{ total_members }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white shadow">
+<div class="card-body">
+<h5>Male</h5>
+<h2>{{ male }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-danger text-white shadow">
+<div class="card-body">
+<h5>Female</h5>
+<h2>{{ female }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning text-dark shadow">
+<div class="card-body">
+<h5>Branches</h5>
+<h2>{{ branches }}</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+    <!-- Search Bar -->
+
+    <form method="GET" action="/admin" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by Name, Branch, Phone or Email..."
+                value="{{ search }}">
+
+            <button class="btn btn-primary">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Search
+
+            </button>
+
+            <a href="/admin" class="btn btn-secondary">
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Student Table -->
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover table-striped align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Father's Name</th>
+                    <th>Mother's Name</th>
+                    <th>Gender</th>
+                    <th>Age</th>
+                    <th>Blood Group</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>MGYA Branch</th>
+                    <th>Highest Qualification</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if students %}
+
+                {% for s in students %}
+
+                <tr>
+
+                    <td>{{ s["id"] }}</td>
+
+                    <td>{{ s["username"] }}</td>
+
+                    <td>{{ s["fullname"] }}</td>
+
+                    <td>{{ s["father_name"] }}</td>
+
+                    <td>{{ s["mother_name"] }}</td>
+
+                    <td>{{ s["gender"] }}</td>
+
+                    <td>{{ s["age"] }}</td>
+
+                    <td>{{ s["blood_group"] }}</td>
+
+                    <td>{{ s["phone"] }}</td>
+
+                    <td>{{ s["email"] }}</td>
+
+                    <td>{{ s["address"] }}</td>
+
+                    <td>{{ s["branch"] }}</td>
+
+                    <td>{{ s["qualification"] }}</td>
+
+                    <td style="min-width:180px;">
+
+                        <a href="/view_student/{{ s['id'] }}"
+                           class="btn btn-primary btn-sm">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </a>
+
+                        <a href="/edit_student/{{ s['id'] }}"
+                           class="btn btn-warning btn-sm">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+
+                        <a href="/delete_student/{{ s['id'] }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this student?')">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="14" class="text-center text-danger">
+
+                        No Student Found
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

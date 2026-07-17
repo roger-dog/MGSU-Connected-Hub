@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow p-4">
+
+<h2>Edit Student</h2>
+
+<form method="POST">
+
+<label>Full Name</label>
+
+<input
+class="form-control"
+name="fullname"
+value="{{ student['fullname'] }}">
+
+<br>
+
+<label>Father Name</label>
+
+<input
+class="form-control"
+name="father_name"
+value="{{ student['father_name'] }}">
+
+<br>
+
+<label>Mother Name</label>
+
+<input
+class="form-control"
+name="mother_name"
+value="{{ student['mother_name'] }}">
+
+<br>
+
+<label>Gender</label>
+
+<input
+class="form-control"
+name="gender"
+value="{{ student['gender'] }}">
+
+<br>
+
+<label>Age</label>
+
+<input
+class="form-control"
+name="age"
+value="{{ student['age'] }}">
+
+<br>
+
+<label>Blood Group</label>
+
+<input
+class="form-control"
+name="blood_group"
+value="{{ student['blood_group'] }}">
+
+<br>
+
+<label>Phone</label>
+
+<input
+class="form-control"
+name="phone"
+value="{{ student['phone'] }}">
+
+<br>
+
+<label>Email</label>
+
+<input
+class="form-control"
+name="email"
+value="{{ student['email'] }}">
+
+<br>
+
+<label>Address</label>
+
+<textarea
+class="form-control"
+name="address">{{ student['address'] }}</textarea>
+
+<br>
+
+<label>Branch</label>
+
+<input
+class="form-control"
+name="branch"
+value="{{ student['branch'] }}">
+
+<br>
+
+<label>Highest Qualification</label>
+
+<input
+class="form-control"
+name="qualification"
+value="{{ student['qualification'] }}">
+
+<br>
+
+<button class="btn btn-success">
+
+Update Student
+
+</button>
+
+<a href="/admin"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

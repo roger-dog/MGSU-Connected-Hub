@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card p-5">
+
+<h2>My Profile</h2>
+
+<hr>
+
+<h4>{{ student[1] }}</h4>
+
+<p><b>Father:</b> {{ student[2] }}</p>
+
+<p><b>Mother:</b> {{ student[3] }}</p>
+
+<p><b>Gender:</b> {{ student[4] }}</p>
+
+<p><b>Age:</b> {{ student[5] }}</p>
+
+<p><b>Blood Group:</b> {{ student[6] }}</p>
+
+<p><b>Phone:</b> {{ student[7] }}</p>
+
+<p><b>Email:</b> {{ student[8] }}</p>
+
+<p><b>Address:</b> {{ student[9] }}</p>
+
+<p><b>Branch:</b> {{ student[10] }}</p>
+
+<p><b>Qualification:</b> {{ student[11] }}</p>
+
+<p><b>College:</b> {{ student[12] }}</p>
+
+<p><b>State:</b> {{ student[13] }}</p>
+
+<p><b>Semester:</b> {{ student[14] }}</p>
+
+</div>
+
+</div>
+
+{% endblock %}
